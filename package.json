@@ -1,0 +1,1 @@
+{"name":"pipeline-desk","version":"1.0.0","private":true,"scripts":{"test":"node --test","start":"node serve.mjs"},"engines":{"node":">=20"}}

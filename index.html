@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local-first, lightweight sales pipeline and follow-up planner.">
+  <title>Pipeline Desk | Sales workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="top"><a href="./" class="wordmark"><span aria-hidden="true">◈</span> Pipeline Desk</a><p class="tag">Local workspace</p></header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">SALES WORKSPACE</p>
+      <div class="hero-row"><div><h1 id="title">Every follow-up, on your radar.</h1><p>See what needs attention and move deals forward.</p></div><button class="primary" id="add" type="button">+ Add lead</button></div>
+      <p id="today" class="today"></p>
+    </section>
+    <section aria-label="Sales overview"><dl class="metrics" id="metrics"></dl></section>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-heading"><div><p class="eyebrow">DEAL TRACKER</p><h2 id="board-title">Pipeline</h2></div><button type="button" id="due" aria-pressed="false">Due now</button></div>
+      <div class="filters">
+        <label>Find a lead<input type="search" id="search" placeholder="Name, company or note"></label>
+        <label>Stage<select id="stage-filter"><option value="">All stages</option></select></label>
+      </div>
+      <p id="match" class="match" aria-live="polite"></p>
+      <p id="empty" class="empty" hidden></p>
+      <div class="lanes" id="lanes"></div>
+    </section>
+    <p id="status" role="status"></p>
+    <footer>Portfolio demo · no account needed · stored in this browser only.</footer>
+  </main>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="lead-form">
+      <div class="dialog-heading"><h2 id="edit-title">Add lead</h2><button type="button" id="close" aria-label="Close editor">×</button></div>
+      <label>Lead name<input name="name" required maxlength="80" placeholder="e.g. Starter subscription"></label>
+      <label>Company<input name="company" required maxlength="80" placeholder="e.g. Demo Studio"></label>
+      <div class="pair"><label>Stage<select name="stage" required></select></label><label>Value (₹)<input name="value" type="number" min="0" max="999999999" step="1" required value="0"></label></div>
+      <label>Follow-up date<input name="date" type="date" max="9999-12-31"></label>
+      <label>Notes<textarea name="notes" maxlength="240" rows="3" placeholder="What should happen next?"></textarea></label>
+      <p id="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="remove" class="danger" hidden>Delete lead</button><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">Save lead</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
